@@ -4,6 +4,7 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state,log_event
 from player import Player
 from asteroid import Asteroid
+from shot import Shot
 import sys
 
 
@@ -15,9 +16,11 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     AsteroidField.containers = (updatable)
     Asteroid.containers = (asteroids, updatable, drawable)
     Player.containers = (updatable, drawable)
+    Shot.containers = (shots,drawable,updatable)
     print(f"Starting Asteroids with pygame verision: {pygame.version.ver}")
     print(f"Screen width: 1280")
     print(f"Screen height: 720")
